@@ -1,13 +1,24 @@
 package com.agroflow.irrigation.platform.u20241a860;
 
-import org.junit.jupiter.api.Test;
-import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.data.jpa.repository.config.EnableJpaAuditing;
 
-@SpringBootTest
-class Eb7800u20241a860ApplicationTests {
+/**
+ * Entry point of the Netafim Agroflow Platform
+ *
+ * @author Juan - u20241a860
+ */
+@SpringBootApplication
+@EnableJpaAuditing
+public class LeoLabsPlatformApplication {
 
-    @Test
-    void contextLoads() {
+    /**
+     * Starts the Spring Boot application.
+     *
+     * @param args command line arguments
+     */
+    public static void main(String[] args) {
+        SpringApplication.run(LeoLabsPlatformApplication.class, args);
     }
-
 }
