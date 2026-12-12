@@ -5,6 +5,8 @@ import com.agroflow.irrigation.platform.u20241a860.irrigation.domain.repositorie
 import com.agroflow.irrigation.platform.u20241a860.irrigation.infrastructure.persistence.jpa.assemblers.SupplyOrderPersistenceAssembler;
 import com.agroflow.irrigation.platform.u20241a860.irrigation.infrastructure.persistence.jpa.repositories.SupplyOrderPersistenceRepository;
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Propagation;
+import org.springframework.transaction.annotation.Transactional;
 
 @Repository
 public class SupplyOrderRepositoryImpl implements SupplyOrderRepository {
@@ -19,9 +21,10 @@ public class SupplyOrderRepositoryImpl implements SupplyOrderRepository {
     }
 
     @Override
+    @Transactional(propagation = Propagation.MANDATORY)
     public SupplyOrder save(SupplyOrder supplyOrder) {
         SupplyOrder savedOrder = assembler.toDomain(
-                persistenceRepository.save(assembler.toEntity(supplyOrder)));
+                persistenceRepository.saveAndFlush(assembler.toEntity(supplyOrder)));
         if (supplyOrder.getId() == null) {
             supplyOrder.assignGeneratedId(savedOrder.getId());
             return supplyOrder;

@@ -7,6 +7,8 @@ import java.util.Optional;
 public interface WaterStationRepository {
     List<WaterStation> findAll();
 
+    long count();
+
     Optional<VersionedWaterStation> findById(Long id);
 
     VersionedWaterStation save(WaterStation station, Long expectedVersion);

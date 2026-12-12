@@ -9,6 +9,8 @@ import com.agroflow.irrigation.platform.u20241a860.irrigation.infrastructure.per
 import java.util.List;
 import java.util.Optional;
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Propagation;
+import org.springframework.transaction.annotation.Transactional;
 
 @Repository
 public class WaterStationRepositoryImpl implements WaterStationRepository {
@@ -30,12 +32,18 @@ public class WaterStationRepositoryImpl implements WaterStationRepository {
     }
 
     @Override
+    public long count() {
+        return persistenceRepository.count();
+    }
+
+    @Override
     public Optional<VersionedWaterStation> findById(Long id) {
         return persistenceRepository.findById(id)
                 .map(assembler::toVersionedDomain);
     }
 
     @Override
+    @Transactional(propagation = Propagation.MANDATORY)
     public VersionedWaterStation save(WaterStation station, Long expectedVersion) {
         if (station.getId() == null && expectedVersion != null) {
             throw new IllegalArgumentException("New stations cannot have a persistence version");
@@ -45,6 +53,6 @@ public class WaterStationRepositoryImpl implements WaterStationRepository {
         }
 
         WaterStationPersistenceEntity entity = assembler.toEntity(station, expectedVersion);
-        return assembler.toVersionedDomain(persistenceRepository.save(entity));
+        return assembler.toVersionedDomain(persistenceRepository.saveAndFlush(entity));
     }
 }
