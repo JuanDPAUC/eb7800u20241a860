@@ -4,7 +4,6 @@
 
 AgroFlow es una API REST para consultar estaciones de abastecimiento de agua y registrar órdenes de suministro para riego. El caso busca ayudar a productores agrícolas del Perú a reservar agua según sus necesidades, optimizando su disponibilidad y promoviendo una agricultura sostenible.
 
-El proyecto está en desarrollo progresivo. Este README describe el alcance y las reglas del caso; no implica que todos los endpoints y reglas ya estén implementados.
 
 ## Irrigation Bounded Context
 
