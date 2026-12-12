@@ -2,7 +2,7 @@ package com.agroflow.irrigation.platform.u20241a860.irrigation.application.inter
 
 import com.agroflow.irrigation.platform.u20241a860.irrigation.application.queries.GetAllWaterStationsQuery;
 import com.agroflow.irrigation.platform.u20241a860.irrigation.application.queryservices.WaterStationQueryService;
-import com.agroflow.irrigation.platform.u20241a860.irrigation.domain.model.aggregates.WaterStation;
+import com.agroflow.irrigation.platform.u20241a860.irrigation.domain.aggregates.WaterStation;
 import com.agroflow.irrigation.platform.u20241a860.irrigation.domain.repositories.WaterStationRepository;
 import java.util.List;
 import org.springframework.stereotype.Service;

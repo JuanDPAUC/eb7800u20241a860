@@ -1,6 +1,6 @@
 package com.agroflow.irrigation.platform.u20241a860.irrigation.interfaces.rest.transform;
 
-import com.agroflow.irrigation.platform.u20241a860.irrigation.domain.model.aggregates.SupplyOrder;
+import com.agroflow.irrigation.platform.u20241a860.irrigation.domain.aggregates.SupplyOrder;
 import com.agroflow.irrigation.platform.u20241a860.irrigation.interfaces.rest.resources.SupplyOrderResource;
 import com.agroflow.irrigation.platform.u20241a860.irrigation.interfaces.rest.resources.WaterVolumeResource;
 import java.time.format.DateTimeFormatter;

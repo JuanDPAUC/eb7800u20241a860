@@ -6,6 +6,7 @@ import com.agroflow.irrigation.platform.u20241a860.shared.interfaces.rest.resour
 import org.springframework.context.i18n.LocaleContextHolder;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
+import java.util.MissingResourceException;
 import java.util.ResourceBundle;
 import java.util.function.Function;
 
@@ -27,9 +28,16 @@ public final class ResponseEntityAssembler {
             case "UNIT_MISMATCH", "INSUFFICIENT_VOLUME" -> 422;
             default -> 500;
         };
-        var bundle = ResourceBundle.getBundle("messages", LocaleContextHolder.getLocale());
         var key = "error." + error.code();
-        var message = bundle.containsKey(key) ? bundle.getString(key) : error.message();
+        var message = error.message();
+        try {
+            var bundle = ResourceBundle.getBundle("messages", LocaleContextHolder.getLocale());
+            if (bundle.containsKey(key)) {
+                message = bundle.getString(key);
+            }
+        } catch (MissingResourceException ignored) {
+            // Use the application error message when no message bundle is configured.
+        }
         return ResponseEntity.status(status).body(new MessageResource(status, message));
     }
 }
